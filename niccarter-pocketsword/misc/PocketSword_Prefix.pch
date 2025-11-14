@@ -1,0 +1,39 @@
+//
+// Prefix header for all source files of the 'PocketSword' target in the 'PocketSword' project
+//
+
+#ifdef __OBJC__
+    #import <Foundation/Foundation.h>
+    #import <UIKit/UIKit.h>
+#endif
+
+// DLog is almost a drop-in replacement for NSLog
+// DLog();
+// DLog(@"here");
+// DLog(@"value: %d", x);
+// Unfortunately this doesn't work DLog(aStringVariable); you have to do this instead DLog(@"%@", aStringVariable);
+#ifdef DEBUG
+#	define DLog(fmt, ...) NSLog((@"%s [Line %d] " fmt), __PRETTY_FUNCTION__, __LINE__, ##__VA_ARGS__);
+#else
+#	define DLog(...)
+#endif
+
+// ALog always displays output regardless of the DEBUG setting
+#define ALog(fmt, ...) NSLog((@"%s [Line %d] " fmt), __PRETTY_FUNCTION__, __LINE__, ##__VA_ARGS__);
+
+// Required #defines for SWORD
+//#define _ICU_ 1
+//#define _APPLE_IOS_ 1
+//#define USELUCENE 1
+#define CURLAVAILABLE 1
+#define unix 1
+#define __unix__ 1
+#define EXCLUDEXZ 1
+
+// Required #defines for SSZipArchive
+#define HAVE_INTTYPES_H 1
+#define HAVE_PKCRYPT 1
+#define HAVE_STDINT_H 1
+#define HAVE_WZAES 1
+#define HAVE_ZLIB 1
+
